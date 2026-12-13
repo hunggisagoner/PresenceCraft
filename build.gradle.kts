@@ -79,7 +79,7 @@ kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_21
     }
-    jvmToolchain(8)
+    jvmToolchain(21)
 }
 
 java {

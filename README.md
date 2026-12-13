@@ -22,7 +22,7 @@ The settings interface is built with YetAnotherConfigLib (YACL) and integrates w
 
 ## Compatibility
 
-- Minecraft 1.21.11
+- Minecraft 1.21.10
 - Java 21 or newer
 - Fabric Loader, Fabric API, and Fabric Language Kotlin
 - YetAnotherConfigLib 3.8.2 or newer
