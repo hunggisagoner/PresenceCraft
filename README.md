@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.png" width="160" alt="PresenceCraft logo"></p>
+<p align="center"><img src="src/main/resources/assets/presencecraft/icon.png" width="160" alt="PresenceCraft logo"></p>
 
 # PresenceCraft
 
