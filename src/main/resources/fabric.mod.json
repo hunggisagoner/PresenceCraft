@@ -1,0 +1,49 @@
+{
+	"schemaVersion": 1,
+	"id": "presencecraft",
+	"version": "${version}",
+	"name": "PresenceCraft",
+	"description": "Discord Rich Presence for Minecraft with custom templates and privacy controls.",
+	"authors": [
+		"hunggisagoner"
+	],
+	"contact": {
+		"homepage": "https://hunggisagoner.github.io/PresenceCraft/",
+		"sources": "https://github.com/hunggisagoner/PresenceCraft"
+	},
+	"license": "MIT",
+	"contributors": [
+		{
+			"name": "vscord (logo base, MIT)",
+			"contact": { "homepage": "https://github.com/leonardssh/vscord" }
+		},
+		{
+			"name": "MeteorDevelopment (discord-ipc, MIT)",
+			"contact": { "homepage": "https://github.com/MeteorDevelopment/discord-ipc" }
+		}
+	],
+	"icon": "assets/presencecraft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"client": [
+			{
+				"value": "com.presencecraft.client.PresenceCraftClient",
+				"adapter": "kotlin"
+			}
+		],
+		"modmenu": ["com.presencecraft.client.config.ModMenuIntegration"]
+	},
+	"custom": {
+		"modmenu": {
+			"badges": ["client"]
+		}
+	},
+	"depends": {
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*",
+		"yet_another_config_lib_v3": ">=3.8.2"
+	}
+}
