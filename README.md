@@ -13,7 +13,6 @@ PresenceCraft is a client-side Fabric mod that shares Minecraft activity through
 - Optional player avatar and custom image URLs for the Overworld, Nether, and End.
 - AFK detection and configurable text for menus, paused gameplay, and privacy mode.
 - Privacy mode, server blacklist, and controls for sharing server addresses and coordinates.
-- In-game Discord activity card preview generated from the current game state and settings.
 - Automatic reconnection to Discord when the IPC connection is unavailable.
 
 ## Configuration

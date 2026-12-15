@@ -23,7 +23,7 @@
 		}
 	],
 	"icon": "assets/presencecraft/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
 		"client": [
 			{
