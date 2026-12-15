@@ -36,7 +36,7 @@ The upstream licence text is kept in `LICENSE`.
 
 ## Libraries and services
 - [Fabric](https://fabricmc.net/) - Loader, API, Loom, [Fabric Language Kotlin](https://github.com/FabricMC/fabric-language-kotlin)
-- [Cloth Config](https://github.com/shedaniel/cloth-config) / AutoConfig by shedaniel
+- [YetAnotherConfigLib (YACL)](https://github.com/isXander/YetAnotherConfigLib) - Settings UI
 - [Mod Menu](https://github.com/TerraformersMC/ModMenu) by TerraformersMC
 - [Gson](https://github.com/google/gson) by Google, [JNA](https://github.com/java-native-access/jna)
 - [Discord](https://discord.com/developers/docs) Rich Presence / IPC
