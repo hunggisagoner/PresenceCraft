@@ -22,15 +22,15 @@ The settings interface is built with YetAnotherConfigLib (YACL) and integrates w
 
 ## Compatibility
 
-- Minecraft 1.21.10
+- Minecraft 1.21.9
 - Java 21 or newer
 - Fabric Loader, Fabric API, and Fabric Language Kotlin
-- YetAnotherConfigLib 3.8.2 or newer
+- YetAnotherConfigLib 3.8.0 or newer
 - Mod Menu integration for access to the settings screen
 
 ## Project information
 
-- Current mod version: 1.1.0
+- Current mod version: 1.1.1
 - License: MIT
 - Source code: [GitHub](https://github.com/hunggisagoner/PresenceCraft)
 - Third-party acknowledgements and notices: [CREDITS.md](CREDITS.md)
