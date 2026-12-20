@@ -30,7 +30,7 @@ The settings interface is built with YetAnotherConfigLib (YACL) and integrates w
 
 ## Project information
 
-- Current mod version: 1.1.0
+- Current mod version: 1.1.1
 - License: MIT
 - Source code: [GitHub](https://github.com/hunggisagoner/PresenceCraft)
 - Third-party acknowledgements and notices: [CREDITS.md](CREDITS.md)
