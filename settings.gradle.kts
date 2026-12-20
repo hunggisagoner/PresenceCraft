@@ -10,7 +10,7 @@ pluginManagement {
 
 	plugins {
 		id("net.fabricmc.fabric-loom-remap") version providers.gradleProperty("loom_version")
-        kotlin("jvm") version "2.5.0"
+        kotlin("jvm") version "2.2.20"
     }
 }
 // Should match your modid
