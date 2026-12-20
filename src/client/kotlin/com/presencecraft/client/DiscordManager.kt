@@ -5,7 +5,6 @@ import com.presencecraft.client.config.PresenceCraftConfigStore
 import com.presencecraft.client.presence.GameSnapshot
 import com.presencecraft.client.presence.PresenceBuilder
 import com.presencecraft.client.presence.SnapshotCollector
-import com.google.gson.JsonObject
 import hunggisagoner.discordipc.DiscordIPC
 import hunggisagoner.discordipc.IPCListener
 import hunggisagoner.discordipc.IPCUser
@@ -58,11 +57,6 @@ object DiscordManager {
     /** Asks the next tick to push a fresh presence regardless of the update interval. */
     fun requestUpdate() {
         forceUpdate = true
-    }
-
-    fun previewActivity(): JsonObject {
-        val snapshot = lastSnapshot ?: SnapshotCollector.collect(Minecraft.getInstance())
-        return PresenceBuilder.build(snapshot, config, startTime).toJson()
     }
 
     fun reconnect() {

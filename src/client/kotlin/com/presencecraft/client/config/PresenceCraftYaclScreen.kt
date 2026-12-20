@@ -1,9 +1,7 @@
 package com.presencecraft.client.config
 
 import com.presencecraft.client.DiscordManager
-import com.presencecraft.client.gui.DiscordCardPreviewScreen
 import dev.isxander.yacl3.api.Binding
-import dev.isxander.yacl3.api.ButtonOption
 import dev.isxander.yacl3.api.ConfigCategory
 import dev.isxander.yacl3.api.ListOption
 import dev.isxander.yacl3.api.Option
@@ -16,7 +14,6 @@ import dev.isxander.yacl3.api.controller.StringControllerBuilder
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder
 import hunggisagoner.discordipc.ActivityType
 import hunggisagoner.discordipc.StatusDisplayType
-import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 import java.lang.reflect.Field
@@ -31,16 +28,6 @@ object PresenceCraftYaclScreen {
             "enableRPC", "activityType", "statusDisplayType", "showElapsedTime", "resetTimerOnWorldChange",
             "useGameLanguage", "showInMenu", "updateIntervalSeconds"
         ))
-        main.option(
-            ButtonOption.createBuilder()
-                .name(Component.literal("Preview Discord Card"))
-                .description(OptionDescription.of(Component.literal("Preview the activity generated from your current game and settings.")))
-                .action { yaclScreen, _ ->
-                    Minecraft.getInstance().setScreen(DiscordCardPreviewScreen(yaclScreen))
-                }
-                .build()
-        )
-
         return YetAnotherConfigLib.createBuilder()
             .title(Component.translatable("text.autoconfig.presencecraft.title"))
             .category(main.build())
