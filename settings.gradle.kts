@@ -13,9 +13,5 @@ pluginManagement {
         kotlin("jvm") version "2.5.0"
     }
 }
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
-
 // Should match your modid
 rootProject.name = "presencecraft"
