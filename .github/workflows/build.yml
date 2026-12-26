@@ -33,7 +33,7 @@ jobs:
           msg=$(grep -E '^e:|error:|What went wrong|^> ' build.log | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error::$msg"
       - name: publish jar to release
-        if: github.event_name == 'push' && github.ref_type == 'branch' && (startsWith(github.ref_name, '1.21') || startsWith(github.ref_name, '26.'))
+        if: github.event_name == 'push' && github.ref_type == 'branch' && (startsWith(github.ref_name, '1.') || startsWith(github.ref_name, '26.'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
