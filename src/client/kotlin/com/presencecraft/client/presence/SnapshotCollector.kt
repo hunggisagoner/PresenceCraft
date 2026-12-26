@@ -81,7 +81,7 @@ object SnapshotCollector {
         }
 
         // Day counter (guards against a transient 0 right after respawning / changing dimension)
-        val rawDay = level.dayTime / 24000L
+        val rawDay = level.overworldClockTime / 24000L
         if (!(rawDay == 0L && cachedDay > 0L && player.tickCount < 40)) cachedDay = rawDay
 
         // AFK detection
@@ -136,7 +136,7 @@ object SnapshotCollector {
             ping = ping,
             xpLevel = player.experienceLevel,
             armor = player.armorValue,
-            dayTicks = level.dayTime,
+            dayTicks = level.overworldClockTime,
             weather = weather
         )
     }
