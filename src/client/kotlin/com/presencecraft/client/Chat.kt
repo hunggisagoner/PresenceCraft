@@ -11,7 +11,7 @@ object Chat {
         mc.execute {
             val line = Component.literal(DiscordManager.config.chatPrefix.trimEnd() + " ").withStyle(ChatFormatting.BLUE)
                 .append(Component.literal(message).withStyle(color))
-            mc.player?.displayClientMessage(line, false)
+            mc.player?.sendSystemMessage(line)
         }
     }
 

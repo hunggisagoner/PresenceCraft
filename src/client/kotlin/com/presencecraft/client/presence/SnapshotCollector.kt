@@ -28,7 +28,7 @@ object SnapshotCollector {
             cachedDay = 0L
             lastActive = System.currentTimeMillis()
             return GameSnapshot(
-                PlayMode.MENU, false, mc.screen != null, null, Dim.OVERWORLD, "", "", 0, 0f, 0f, 0, "",
+                PlayMode.MENU, false, mc.gui.screen() != null, null, Dim.OVERWORLD, "", "", 0, 0f, 0f, 0, "",
                 0, 0, 0, 0, 0, mcVersion, username, modCount, false, "menu"
             )
         }
@@ -81,7 +81,7 @@ object SnapshotCollector {
         }
 
         // Day counter (guards against a transient 0 right after respawning / changing dimension)
-        val rawDay = level.dayTime / 24000L
+        val rawDay = level.overworldClockTime / 24000L
         if (!(rawDay == 0L && cachedDay > 0L && player.tickCount < 40)) cachedDay = rawDay
 
         // AFK detection
@@ -113,8 +113,8 @@ object SnapshotCollector {
 
         return GameSnapshot(
             mode = mode,
-            paused = mc.screen is PauseScreen,
-            inScreen = mc.screen != null,
+            paused = mc.gui.screen() is PauseScreen,
+            inScreen = mc.gui.screen() != null,
             serverIp = serverIp,
             dimension = dim,
             dimensionName = dimName,
@@ -136,7 +136,7 @@ object SnapshotCollector {
             ping = ping,
             xpLevel = player.experienceLevel,
             armor = player.armorValue,
-            dayTicks = level.dayTime,
+            dayTicks = level.overworldClockTime,
             weather = weather
         )
     }
