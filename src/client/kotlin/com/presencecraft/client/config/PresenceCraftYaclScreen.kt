@@ -1,16 +1,14 @@
 package com.presencecraft.client.config
 
 import com.presencecraft.client.DiscordManager
-import dev.isxander.yacl3.api.Binding
-import dev.isxander.yacl3.api.ConfigCategory
-import dev.isxander.yacl3.api.ListOption
-import dev.isxander.yacl3.api.Option
-import dev.isxander.yacl3.api.OptionDescription
-import dev.isxander.yacl3.api.YetAnotherConfigLib
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder
-import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder
-import dev.isxander.yacl3.api.controller.StringControllerBuilder
-import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder
+import dev.isxander.yacl.api.ConfigCategory
+import dev.isxander.yacl.api.Option
+import dev.isxander.yacl.api.YetAnotherConfigLib
+import dev.isxander.yacl.gui.controllers.TickBoxController
+import dev.isxander.yacl.gui.controllers.cycling.EnumController
+import dev.isxander.yacl.gui.controllers.slider.IntegerSliderController
+import dev.isxander.yacl.gui.controllers.string.StringController
+import dev.isxander.yacl.api.ListOption
 import hunggisagoner.discordipc.ActivityType
 import hunggisagoner.discordipc.StatusDisplayType
 import net.minecraft.client.gui.screens.Screen
@@ -85,15 +83,23 @@ object PresenceCraftYaclScreen {
         }
     }
 
-    private fun description(key: String) = OptionDescription.of(Component.translatable("$key.@Tooltip"))
+    private fun tooltip(key: String): Component = Component.translatable("$key.@Tooltip")
+
+    private fun <T : Any> simple(
+        config: PresenceCraftConfig,
+        field: Field,
+        key: String,
+        type: Class<T>,
+        value: T
+    ): Option.Builder<T> = Option.createBuilder(type)
+        .name(Component.translatable(key))
+        .tooltip(tooltip(key))
+        .binding(value, { field.get(config) as T }, { field.set(config, it) })
+        .instant(true)
 
     private fun booleanOption(config: PresenceCraftConfig, field: Field, key: String): Option<Boolean> =
-        Option.createBuilder<Boolean>()
-            .name(Component.translatable(key))
-            .description(description(key))
-            .binding(configBinding(config, field, field.get(config) as Boolean))
-            .instant(true)
-            .controller(TickBoxControllerBuilder::create)
+        simple(config, field, key, Boolean::class.javaObjectType, field.get(config) as Boolean)
+            .controller { TickBoxController(it) }
             .build()
 
     private fun integerOption(config: PresenceCraftConfig, field: Field, key: String): Option<Int> {
@@ -103,39 +109,27 @@ object PresenceCraftYaclScreen {
             "rotateSeconds" -> 5..120
             else -> error("No slider range for PresenceCraft setting '${field.name}'")
         }
-        return Option.createBuilder<Int>()
-            .name(Component.translatable(key))
-            .description(description(key))
-            .binding(configBinding(config, field, field.get(config) as Int))
-            .instant(true)
-            .controller { option -> IntegerSliderControllerBuilder.create(option).range(range.first, range.last).step(1) }
+        return simple(config, field, key, Int::class.javaObjectType, field.get(config) as Int)
+            .controller { IntegerSliderController(it, range.first, range.last, 1) }
             .build()
     }
 
     private fun stringOption(config: PresenceCraftConfig, field: Field, key: String): Option<String> =
-        Option.createBuilder<String>()
-            .name(Component.translatable(key))
-            .description(description(key))
-            .binding(configBinding(config, field, field.get(config) as String))
-            .instant(true)
-            .controller(StringControllerBuilder::create)
+        simple(config, field, key, String::class.java, field.get(config) as String)
+            .controller { StringController(it) }
             .build()
 
-    private fun <T : Any> configBinding(config: PresenceCraftConfig, field: Field, defaultValue: T): Binding<T> =
-        Binding.generic(defaultValue, { field.get(config) as T }, { field.set(config, it) })
-
     private fun listOption(config: PresenceCraftConfig, field: Field, key: String): ListOption<String> =
-        ListOption.createBuilder<String>()
+        ListOption.createBuilder(String::class.java)
             .name(Component.translatable(key))
-            .description(description(key))
+            .tooltip(tooltip(key))
             .binding(
                 field.get(config) as MutableList<String>,
                 { field.get(config) as MutableList<String> },
                 { field.set(config, it.toMutableList()) }
             )
-            .controller(StringControllerBuilder::create)
+            .controller { StringController(it) }
             .initial("")
-            .listener { _, values -> field.set(config, values.toMutableList()) }
             .build()
 
     private fun <T : Enum<T>> enumOption(
@@ -143,15 +137,7 @@ object PresenceCraftYaclScreen {
         field: Field,
         key: String,
         enumClass: Class<T>
-    ): Option<T> = Option.createBuilder<T>()
-        .name(Component.translatable(key))
-        .description(description(key))
-        .binding(configBinding(config, field, enumClass.cast(field.get(config))))
-            .instant(true)
-        .controller { option ->
-            EnumControllerBuilder.create(option)
-                .enumClass(enumClass)
-                .valueFormatter { value -> Component.translatable("$key.${value.name}") }
-        }
+    ): Option<T> = simple(config, field, key, enumClass, enumClass.cast(field.get(config)))
+        .controller { option -> EnumController(option) { value: T -> Component.translatable("$key.${value.name}") } }
         .build()
 }
