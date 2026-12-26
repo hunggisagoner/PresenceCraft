@@ -95,8 +95,8 @@ tasks.jar {
 tasks.shadowJar {
     configurations = listOf(discordLib)
 
-    from(sourceSets.main.get().output)
-    from(sourceSets.getByName("client").output)
+    // take the Loom jar task output so the nested JNA jar is kept
+    from(zipTree(tasks.jar.flatMap { it.archiveFile }))
 
     exclude("hunggisagoner/discordipc/social/**")
     exclude("hunggisagoner/discordipc/JoinSecret.class")
