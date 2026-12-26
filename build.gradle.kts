@@ -53,9 +53,7 @@ dependencies {
 
     modImplementation("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
 
-    // discord-ipc from JitPack (tag 1.1); a jar in libs/ takes precedence for offline/local builds.
-    val localIpc = file("libs/discord-ipc-1.1.jar")
-    val discordIpc: Any = if (localIpc.exists()) files(localIpc) else "com.github.hunggisagoner:discord-ipc:1.1"
+    val discordIpc = "com.github.hunggisagoner:DiscordIPC:v1.0"
 
     implementation(discordIpc)
     discordLib(discordIpc)
