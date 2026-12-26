@@ -6,7 +6,6 @@ import dev.isxander.yacl3.api.ConfigCategory
 import dev.isxander.yacl3.api.ListOption
 import dev.isxander.yacl3.api.Option
 import dev.isxander.yacl3.api.OptionDescription
-import dev.isxander.yacl3.api.StateManager
 import dev.isxander.yacl3.api.YetAnotherConfigLib
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder
@@ -92,7 +91,8 @@ object PresenceCraftYaclScreen {
         Option.createBuilder<Boolean>()
             .name(Component.translatable(key))
             .description(description(key))
-            .stateManager(instantState(config, field, field.get(config) as Boolean))
+            .binding(configBinding(config, field, field.get(config) as Boolean))
+            .instant(true)
             .controller(TickBoxControllerBuilder::create)
             .build()
 
@@ -106,7 +106,8 @@ object PresenceCraftYaclScreen {
         return Option.createBuilder<Int>()
             .name(Component.translatable(key))
             .description(description(key))
-            .stateManager(instantState(config, field, field.get(config) as Int))
+            .binding(configBinding(config, field, field.get(config) as Int))
+            .instant(true)
             .controller { option -> IntegerSliderControllerBuilder.create(option).range(range.first, range.last).step(1) }
             .build()
     }
@@ -115,12 +116,13 @@ object PresenceCraftYaclScreen {
         Option.createBuilder<String>()
             .name(Component.translatable(key))
             .description(description(key))
-            .stateManager(instantState(config, field, field.get(config) as String))
+            .binding(configBinding(config, field, field.get(config) as String))
+            .instant(true)
             .controller(StringControllerBuilder::create)
             .build()
 
-    private fun <T> instantState(config: PresenceCraftConfig, field: Field, defaultValue: T): StateManager<T> =
-        StateManager.createInstant(Binding.generic(defaultValue, { field.get(config) as T }, { field.set(config, it) }))
+    private fun <T : Any> configBinding(config: PresenceCraftConfig, field: Field, defaultValue: T): Binding<T> =
+        Binding.generic(defaultValue, { field.get(config) as T }, { field.set(config, it) })
 
     private fun listOption(config: PresenceCraftConfig, field: Field, key: String): ListOption<String> =
         ListOption.createBuilder<String>()
@@ -144,7 +146,8 @@ object PresenceCraftYaclScreen {
     ): Option<T> = Option.createBuilder<T>()
         .name(Component.translatable(key))
         .description(description(key))
-        .stateManager(instantState(config, field, enumClass.cast(field.get(config))))
+        .binding(configBinding(config, field, enumClass.cast(field.get(config))))
+            .instant(true)
         .controller { option ->
             EnumControllerBuilder.create(option)
                 .enumClass(enumClass)
