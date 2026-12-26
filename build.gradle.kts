@@ -1,8 +1,8 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("net.fabricmc.fabric-loom-remap")
-    id("com.gradleup.shadow") version "8.3.0"
+    id("net.fabricmc.fabric-loom")
+    id("com.gradleup.shadow") version "9.2.2"
     `maven-publish`
     id("org.jetbrains.kotlin.jvm") version "2.4.0"
     base
@@ -40,18 +40,17 @@ val discordLib by configurations.creating
 
 dependencies {
     minecraft("com.mojang:minecraft:${providers.gradleProperty("minecraft_version").get()}")
-    mappings(loom.officialMojangMappings())
 
-    modImplementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
-    modImplementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
-    modImplementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
+    implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
+    implementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
 
     implementation("net.java.dev.jna:jna:5.14.0")
     include("net.java.dev.jna:jna:5.14.0")
 
-    modImplementation("dev.isxander:yet-another-config-lib:${providers.gradleProperty("yacl_version").get()}")
+    implementation("dev.isxander:yet-another-config-lib:${providers.gradleProperty("yacl_version").get()}")
 
-    modImplementation("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
+    implementation("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
 
     val discordIpc = "com.github.hunggisagoner:DiscordIPC:v1.0"
     implementation(discordIpc)
@@ -70,14 +69,14 @@ tasks.processResources {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.release = 21
+    options.release = 25
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_21
+        jvmTarget = JvmTarget.JVM_25
     }
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 java {
@@ -109,15 +108,11 @@ tasks.shadowJar {
         exclude(dependency("org.jetbrains.kotlin:.*"))
     }
 
-    archiveClassifier.set("all-raw")
+    archiveClassifier.set("")
 }
 
-tasks.remapJar {
+tasks.assemble {
     dependsOn(tasks.shadowJar)
-
-    inputFile.set(tasks.shadowJar.flatMap { it.archiveFile })
-
-    archiveClassifier.set("")
 }
 
 publishing {
