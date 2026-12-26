@@ -13,6 +13,7 @@ group = "com.presencecraft"
 
 repositories {
     mavenCentral()
+    maven("https://api.modrinth.com/maven")
     maven("https://jitpack.io")
     maven("https://maven.fabricmc.net/")
     maven("https://maven.terraformersmc.com/releases/")
@@ -49,7 +50,7 @@ dependencies {
     implementation("net.java.dev.jna:jna:5.14.0")
     include("net.java.dev.jna:jna:5.14.0")
 
-    modImplementation("dev.isxander:yet-another-config-lib:${providers.gradleProperty("yacl_version").get()}")
+    modImplementation("maven.modrinth:yacl:${providers.gradleProperty("yacl_version").get()}")
 
     modImplementation("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
 
@@ -70,12 +71,12 @@ tasks.processResources {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.release = 21
+    options.release = 17
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_21
+        jvmTarget = JvmTarget.JVM_17
     }
     jvmToolchain(21)
 }
