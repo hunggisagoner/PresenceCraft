@@ -52,7 +52,7 @@ dependencies {
 
     modImplementation("maven.modrinth:yacl:${providers.gradleProperty("yacl_version").get()}")
 
-    modImplementation("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
+    modCompileOnly("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
 
     val discordIpc = "com.github.hunggisagoner:DiscordIPC:v1.0"
     implementation(discordIpc)
