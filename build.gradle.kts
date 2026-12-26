@@ -13,6 +13,7 @@ group = "com.presencecraft"
 
 repositories {
     mavenCentral()
+    maven("https://maven.quiltmc.org/repository/release/")
     maven("https://api.modrinth.com/maven")
     maven("https://jitpack.io")
     maven("https://maven.fabricmc.net/")
@@ -50,7 +51,9 @@ dependencies {
     implementation("net.java.dev.jna:jna:5.14.0")
     include("net.java.dev.jna:jna:5.14.0")
 
-    modImplementation("dev.isxander.yacl:yet-another-config-lib-fabric:${providers.gradleProperty("yacl_version").get()}")
+    modImplementation("maven.modrinth:yacl:${providers.gradleProperty("yacl_version").get()}")
+    runtimeOnly("org.quiltmc.parsers:json:0.2.1")
+    runtimeOnly("org.quiltmc.parsers:gson:0.2.1")
 
     modImplementation("com.terraformersmc:modmenu:${providers.gradleProperty("modmenu_version").get()}")
 
