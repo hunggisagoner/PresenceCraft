@@ -44,6 +44,6 @@
 		"java": ">=17",
 		"fabric-api": "*",
 		"fabric-language-kotlin": "*",
-		"yet-another-config-lib": ">=2.2.0"
+		"yet-another-config-lib": ">=2.2.0-"
 	}
 }
