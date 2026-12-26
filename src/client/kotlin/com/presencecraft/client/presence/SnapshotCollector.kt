@@ -20,7 +20,7 @@ object SnapshotCollector {
     fun collect(mc: Minecraft): GameSnapshot {
         val player = mc.player
         val level = mc.level
-        val mcVersion = SharedConstants.getCurrentVersion().name()
+        val mcVersion = SharedConstants.getCurrentVersion().name
         val username = mc.user.name
         val modCount = FabricLoader.getInstance().allMods.size
 
